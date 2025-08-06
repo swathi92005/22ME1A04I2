@@ -2,12 +2,12 @@ const AUTH_URL = 'http://20.244.56.144/evaluation-service/auth';
 const LOG_URL = 'http://20.244.56.144/evaluation-service/logs';
 
 const credentials = {
-  email: 'your-email@college.edu',          // 🟡 Replace this
-  name: 'Your Name',                         // 🟡 Replace this
-  rollNo: '22ME1A04I2',                      // ✅ Your roll number
-  accessCode: 'your-access-code',           // 🟡 Replace this
-  clientID: 'your-client-id',               // 🟡 Replace this
-  clientSecret: 'your-client-secret',       // 🟡 Replace this
+  email: 'your-email@college.edu',          
+  name: 'Your Name',                      
+  rollNo: '22ME1A04I2',                     
+  accessCode: 'your-access-code',           
+  clientID: 'your-client-id',
+  clientSecret: 'your-client-secret',       
 };
 
 let authToken = null;
@@ -26,7 +26,7 @@ async function getToken() {
     authToken = data.access_token;
     return authToken;
   } catch (err) {
-    console.error('❌ Auth token fetch failed', err);
+    console.error('Auth token fetch failed', err);
     return null;
   }
 }
@@ -53,8 +53,8 @@ export default async function log(stack, level, pkg, message) {
     });
 
     const data = await res.json();
-    // console.log('✅ Log Created:', data.message);
+    
   } catch (err) {
-    console.error('❌ Failed to log:', err);
+    console.error('Failed to log:', err);
   }
 }
